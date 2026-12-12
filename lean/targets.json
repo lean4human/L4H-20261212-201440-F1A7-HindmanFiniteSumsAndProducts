@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-F1A7-HindmanFiniteSumsAndProducts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given any finite coloring of the positive integers and any prescribed positive integer $m$, does there exist an $m$-element set $A$ of positive integers such that all its nonempty subset sums and nonempty subset products have one common color?",
+          "title": "Hindman’s finite sums and products conjecture",
+          "value": "Formalizes the shared-color requirement for addition and multiplication on all nonempty subsets, allowing the full finite Ramsey statement to be checked in Lean."
+        },
+        "zh": {
+          "statement": "任给正整数的一种有限染色和任意正整数 $m$，是否都存在一个含 $m$ 个正整数的集合 $A$，使其所有非空子集的元素和与元素积同为一种颜色？",
+          "title": "欣德曼关于有限和与有限积同色的猜想",
+          "value": "将所有非空子集的和与积共用一种颜色的条件写成封闭命题，便于用 Lean 核验完整的有限拉姆齐结论。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Neil Hindman"
+        ],
+        "locator": "Erdős Problems, Problem 172, main finite-set question. Alweiss, Monochromatic Sums and Products over the Rationals, arXiv version 6, p. 2, Conjecture 1.1.",
+        "path": "README.md",
+        "prior_credit": "Neil Hindman posed the conjecture. OpenAI gave an affirmative proof in Theorem 1.1 of its September 2026 preprint. Yao Xu formalized the finite-set result and derived the exact Erdős 172 statement in Lean.",
+        "revision": "2b9cd285fe819799ac3cf6f6d3b8fb33afacbc32",
+        "sha256": "25119067799365086890647096cb2c93fb4f7888ba6ec206ed1a1c2758eb097c"
+      },
+      "state": "preparing",
+      "target_digest": "ba946f86d15c336f4cb9fb9ca38e92536ec803b642da1a3e0a2115a25417ea55"
+    }
+  }
 }
