@@ -24,6 +24,30 @@
           "value": "将所有非空子集的和与积共用一种颜色的条件写成封闭命题，便于用 Lean 核验完整的有限拉姆齐结论。"
         }
       },
+      "review": {
+        "boundary_cases": "No coloring into Fin 0 exists because the domain contains zero. For a given coloring and m equal to zero, take the empty witness and the color of zero. When m is one, a positive singleton suffices. The guard excludes the empty sum and empty product from the color test.",
+        "correspondence": {
+          "conclusion": "For each coloring and requested size there is a sufficiently large finite set and a color that occurs on every nonempty subset sum and every nonempty subset product.",
+          "correspondence": "A witness of size at least m can be trimmed to exactly m. Every nonempty subset of the retained set was already covered, and the color stays the same. Exact-size witnesses satisfy the lower bound directly.",
+          "definitions": "Fin n is a palette with n colors. A is a finite set of natural numbers. A finite set of elements of the subtype A represents a subset of A. The sum and product use the underlying natural number of each member.",
+          "hypotheses": "The palette size, coloring and requested size are universal inputs. A coloring can leave some palette entries unused. Each tested subset must be nonempty.",
+          "reviewer": "site-review-w3gkkKeakDizg2iHqt2g2ngp78BgwcdEAkQ4AdX7fdc",
+          "scope": "Alweiss leaves the integer conjecture open in that version, so the original-conjecture role and open-question registration reflect that source. Alweiss traces the finite question to Hindman’s 1979 paper. The Erdős and Graham sources concern pairwise sums and products. Moreira gives the mixed triple. Bowen and Sabok prove a two-variable result over the rationals, and Alweiss proves the finite rational version. OpenAI Theorem 1.1 proves the full positive integer result and adds separation bounds that can be dropped. Revision 3 records OpenAI as written-proof and Yao Xu as prior-solution. [OpenAI preprint, Theorem 1.1](https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026/paper.pdf#page=2)",
+          "source_statement": "Erdős Problems 172, main statement, asks for arbitrarily large finite sets whose sums and products of distinct elements have the same color. Alweiss, version 6, page 2, Conjecture 1.1, makes the nonempty index subsets explicit. [Erdős Problem 172](https://www.erdosproblems.com/172#content) [Alweiss v6](https://arxiv.org/pdf/2307.08901v6#page=2)"
+        },
+        "dependencies": "The frozen target imports Mathlib and states a closed proposition using finite sets, sums and products. Its type agrees with the Formal Conjectures statement at commit 9bc65daced6ad17f08f3fada894af359ce75c38b and with Yao Xu's later adapter Erdos172.erdos_172_rhs at commit 3064cac5f9133a968482886ab1c7a1d69c16207f. The upstream documentation reports Lean kernel, Comparator and nanoda checks of the main theorem at release v1.0.0. The adapter at the later pin was checked here by reading its statement and derivation. A kernel run for that adapter and a Lean4Human receipt for the frozen target remain unconfirmed in this review. [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/172.lean#L34-L44) [Yao Xu’s adapter](https://github.com/cadamcat/hindman-sums-products-lean4/blob/3064cac5f9133a968482886ab1c7a1d69c16207f/audit/Erdos172.lean#L18-L33) [External verification record](https://github.com/cadamcat/hindman-sums-products-lean4/blob/3064cac5f9133a968482886ab1c7a1d69c16207f/docs/verification.md#independent-check-of-v100)",
+        "domains": "Relabel the positive integer palette by Fin n. To use the positive integer theorem for a coloring of all naturals, restrict the coloring to positive naturals and keep the positive witnesses. In the reverse direction, extend a positive integer coloring by assigning zero a fresh color and request a set of size at least the larger of m and two. If zero belonged to that set, its singleton would force the common color to be the fresh color. A different member would be positive and its singleton would force an original color. Thus all witnesses are positive, and trimming gives exactly m.",
+        "evidence": {
+          "audit_sha256": "ae68e21c90c5b5d9fc3961ecfe391b286e968d7089cc9d95fa1e42d6ff78c51f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e3cdc8cf82dc01665da4558c266976b66596a2b0f887a9b91710a6a06ddf9be"
+        },
+        "nonvacuity": "Actual colorings exist, for example parity with two colors. At size two the condition tests both members, their sum and their product against the same color. Coinciding values are allowed.",
+        "preparer": "site-publication-5d6dd97884c05e8c46d39125828e09cfc5d84984",
+        "reviewer": "site-review-w3gkkKeakDizg2iHqt2g2ngp78BgwcdEAkQ4AdX7fdc",
+        "source_sha256": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1",
+        "target_digest": "ba946f86d15c336f4cb9fb9ca38e92536ec803b642da1a3e0a2115a25417ea55"
+      },
       "source": {
         "authors": [
           "Neil Hindman"
@@ -34,7 +58,7 @@
         "revision": "5d6dd97884c05e8c46d39125828e09cfc5d84984",
         "sha256": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba946f86d15c336f4cb9fb9ca38e92536ec803b642da1a3e0a2115a25417ea55"
     }
   }
