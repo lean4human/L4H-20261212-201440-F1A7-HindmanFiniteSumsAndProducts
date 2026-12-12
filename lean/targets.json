@@ -31,8 +31,8 @@
         "locator": "Erdős Problems, Problem 172, main finite-set question. Alweiss, Monochromatic Sums and Products over the Rationals, arXiv version 6, p. 2, Conjecture 1.1.",
         "path": "README.md",
         "prior_credit": "Neil Hindman posed the conjecture. OpenAI gave an affirmative proof in Theorem 1.1 of its September 2026 preprint. Yao Xu formalized the finite-set result and derived the exact Erdős 172 statement in Lean.",
-        "revision": "2b9cd285fe819799ac3cf6f6d3b8fb33afacbc32",
-        "sha256": "25119067799365086890647096cb2c93fb4f7888ba6ec206ed1a1c2758eb097c"
+        "revision": "5d6dd97884c05e8c46d39125828e09cfc5d84984",
+        "sha256": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1"
       },
       "state": "preparing",
       "target_digest": "ba946f86d15c336f4cb9fb9ca38e92536ec803b642da1a3e0a2115a25417ea55"
