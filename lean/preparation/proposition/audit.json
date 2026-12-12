@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 is empty. Evaluating a purported coloring at zero would give an element of Fin 0.",
+      "clause": "finite-coloring",
+      "conclusion": "Every given coloring receives a witness with a color in its palette.",
+      "definitions": "Fin n uses labels from zero through n minus one. Relabeling identifies them with the manuscript's n positive labels.",
+      "dependencies": "The domain conversion uses restriction and an extension that gives zero a fresh color.",
+      "hypotheses": "The manuscript uses positive palette sizes. Any actual function from the naturals to Fin n implies that n is positive.",
+      "nonvacuity": "Coloring by parity supplies an actual input with two palette entries.",
+      "quantifiers": "The statement ranges over every palette size and every function into that palette.",
+      "scope_and_credit": "Alweiss states the universal finite-coloring hypothesis in Conjecture 1.1 on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to zero, take the empty set and the color of zero. A single positive member suffices at size one.",
+      "clause": "finite-size",
+      "conclusion": "Retaining m members preserves all the required color equalities and gives exactly m members.",
+      "definitions": "A.card counts the distinct members of A. The comparison requires at least m members.",
+      "dependencies": "Trimming uses the fact that every subset of the retained set was a subset of the original set.",
+      "hypotheses": "The source asks for positive m. The Lean input also allows m equal to zero.",
+      "nonvacuity": "For positive m, the cardinality bound rules out the empty set.",
+      "quantifiers": "For every requested size m, the target existentially chooses its own finite set A.",
+      "scope_and_credit": "Erdős Problem 172 asks for arbitrarily large finite sets. Theorem 1.1 of the OpenAI preprint gives an exact-size positive witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard omits the empty sum zero and the empty product one.",
+      "clause": "nonempty-subsets",
+      "conclusion": "The guard checks every nonempty subset, including A itself when A is nonempty.",
+      "definitions": "The type of S is a finite set of members of A. S.Nonempty means S contains at least one member.",
+      "dependencies": "The subtype A restricts the inputs to members of A. Every ordinary subset of finite A has this representation.",
+      "hypotheses": "The color equations are required when S is nonempty.",
+      "nonvacuity": "Every member of a positive-size A has a singleton subset that passes the guard.",
+      "quantifiers": "The condition holds for every finite subset of the chosen A.",
+      "scope_and_credit": "Alweiss explicitly restricts the index set in Conjecture 1.1 to nonempty subsets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton both computations return its sole element. Equal outputs are allowed.",
+      "clause": "subset-operations",
+      "conclusion": "The two conjuncts require the sum and the product to map to c.",
+      "definitions": "The functions passed to sum and prod take the underlying natural number of each member.",
+      "dependencies": "Mathlib supplies the natural number sum and product over a Finset.",
+      "hypotheses": "S supplies a nonempty set of elements from A.",
+      "nonvacuity": "For two members the sum and the product of the pair add two color tests to the singleton tests.",
+      "quantifiers": "Both computations are made for each nonempty S under the same universal quantifier.",
+      "scope_and_credit": "The subset operations agree with the definitions of finite sums and finite products on page 2 of the OpenAI preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different requested sizes may use different witness colors.",
+      "clause": "shared-color",
+      "conclusion": "Every sum equation and every product equation uses that same c across subsets.",
+      "definitions": "The single variable c is an element of the input palette Fin n.",
+      "dependencies": "Correctness depends on the position of the color quantifier and on both equalities using its witness.",
+      "hypotheses": "The coloring and requested size are fixed before the witnesses are chosen.",
+      "nonvacuity": "At size two the color must cover both singleton values and both values of the pair.",
+      "quantifiers": "The existential color is chosen before the universal quantifier over subsets.",
+      "scope_and_credit": "Erdős Problem 172 and Alweiss Conjecture 1.1 both require one common color for the two operations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one a singleton is already a witness. Distinct subsets may yield identical values.",
+      "clause": "singletons-and-distinct-elements",
+      "conclusion": "The singleton conditions give each original member the common color c.",
+      "definitions": "Finset has no multiplicity, so each subset member contributes once per operation.",
+      "dependencies": "The singleton sum and product equal their single summand and factor. These equalities justify the fresh-color argument for zero.",
+      "hypotheses": "A singleton is nonempty and its member is in A.",
+      "nonvacuity": "A pair yields all four required expressions consisting of both members, their sum and their product.",
+      "quantifiers": "The subset quantifier includes the singleton of each member of A.",
+      "scope_and_credit": "The OpenAI preprint explicitly includes singletons and limits each element to one occurrence per expression. Yao Xu's pinned adapter states the same Finset condition as the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e3cdc8cf82dc01665da4558c266976b66596a2b0f887a9b91710a6a06ddf9be",
+  "repository": "lean4human/L4H-20261212-201440-F1A7-HindmanFiniteSumsAndProducts",
+  "reviewer_operation": "site-review-w3gkkKeakDizg2iHqt2g2ngp78BgwcdEAkQ4AdX7fdc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős Problem 172 supplies arbitrary finite size and distinct set elements. Alweiss version 6, page 2, Conjecture 1.1 supplies every nonempty subset and one common color for both operations. The preprint of OpenAI, Theorem 1.1, states the positive integer version with all these conditions and proves it with additional separation. A positive integer theorem applies to any natural number coloring by restriction. Conversely, give zero a fresh color and ask the natural number theorem for at least two members and the requested size. The singleton colors of zero and any other member would differ, so the witness is positive. Trimming realizes the exact size. A zero-size request is trivial for every actual coloring, and the empty palette admits no coloring. The frozen Lean proposition therefore answers the complete finite question in either direction. All twenty formula occurrences in the two statements and assumptions rendered in KaTeX 0.19.1.",
+  "source_digest": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1",
+  "target_id": "proposition"
+}
