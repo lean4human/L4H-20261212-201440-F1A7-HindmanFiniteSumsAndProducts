@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write the coloring as $\\chi\\colon\\mathbb{Z}_{>0}\\to\\{1,\\dots,r\\}$ with $r\\ge 1$.",
+      "id": "finite-coloring",
+      "lean_fragment": "∀ (n : ℕ) (color : ℕ → Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any prescribed positive integer $m$, does there exist an $m$-element set $A$ of positive integers",
+      "id": "finite-size",
+      "lean_fragment": "(m : ℕ),\n  ∃ (A : Finset ℕ), A.card ≥ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty subset $B\\subseteq A$",
+      "id": "nonempty-subsets",
+      "lean_fragment": "∀ (S : Finset A), S.Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the values $\\sum_{b\\in B} b$ and $\\prod_{b\\in B} b$",
+      "id": "subset-operations",
+      "lean_fragment": "color (S.sum (fun x => (x : ℕ))) = c ∧\n      color (S.prod (fun x => (x : ℕ))) = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must have the same color $c$, independent of $B$",
+      "id": "shared-color",
+      "lean_fragment": "∃ (c : Fin n),\n    ∀ (S : Finset A), S.Nonempty →\n      color (S.sum (fun x => (x : ℕ))) = c ∧\n      color (S.prod (fun x => (x : ℕ))) = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Singleton subsets are included, and each element occurs at most once in a sum or product.",
+      "id": "singletons-and-distinct-elements",
+      "lean_fragment": "∀ (S : Finset A), S.Nonempty →\n      color (S.sum (fun x => (x : ℕ))) = c ∧\n      color (S.prod (fun x => (x : ℕ))) = c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d6dd97884c05e8c46d39125828e09cfc5d84984",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes explicit that one color covers all the nonempty subset sums and products. The natural number formulation is equivalent to the positive integer formulation for all finite colorings.",
+      "credit": "Neil Hindman posed the conjecture. OpenAI published an affirmative proof in its September 2026 preprint. Yao Xu formalized the result in Lean and derived the statement of Erdős Problem 172.",
+      "motivation": "The finite sums and products conjecture asks whether addition and multiplication can share a color across every nonempty subset of a set of any prescribed finite size.",
+      "statement": "Given any finite coloring of the positive integers and any prescribed positive integer $m$, does there exist an $m$-element set $A$ of positive integers such that all its nonempty subset sums and nonempty subset products have one common color?",
+      "title": "Hindman’s finite sums and products conjecture"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题明确要求所有非空子集的和与积共用一种颜色。对所有有限染色成立时，包含零的自然数表述与正整数表述等价。",
+      "credit": "尼尔·欣德曼提出了猜想。OpenAI 在二〇二六年九月的预印本中给出肯定证明。Yao Xu 用 Lean 形式化了该结果，并推出 Erdős 问题第 172 题的命题。",
+      "motivation": "欣德曼的猜想问，在正整数的任意有限染色中，能否找到一个大小任意指定的有限集合，使其中每个非空子集的和与积都落在同一个颜色类。",
+      "statement": "任给正整数的一种有限染色和任意正整数 $m$，是否都存在一个含 $m$ 个正整数的集合 $A$，使其所有非空子集的元素和与元素积同为一种颜色？",
+      "title": "欣德曼关于有限和与有限积同色的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-F1A7-HindmanFiniteSumsAndProducts",
+  "review_scope": {
+    "boundary_cases": "No coloring into Fin 0 exists because the domain contains zero. For a given coloring and m equal to zero, take the empty witness and the color of zero. When m is one, a positive singleton suffices. The guard excludes the empty sum and empty product from the color test.",
+    "correspondence": {
+      "conclusion": "For each coloring and requested size there is a sufficiently large finite set and a color that occurs on every nonempty subset sum and every nonempty subset product.",
+      "correspondence": "A witness of size at least m can be trimmed to exactly m. Every nonempty subset of the retained set was already covered, and the color stays the same. Exact-size witnesses satisfy the lower bound directly.",
+      "definitions": "Fin n is a palette with n colors. A is a finite set of natural numbers. A finite set of elements of the subtype A represents a subset of A. The sum and product use the underlying natural number of each member.",
+      "hypotheses": "The palette size, coloring and requested size are universal inputs. A coloring can leave some palette entries unused. Each tested subset must be nonempty.",
+      "reviewer": "site-review-w3gkkKeakDizg2iHqt2g2ngp78BgwcdEAkQ4AdX7fdc",
+      "scope": "Alweiss leaves the integer conjecture open in that version, so the original-conjecture role and open-question registration reflect that source. Alweiss traces the finite question to Hindman’s 1979 paper. The Erdős and Graham sources concern pairwise sums and products. Moreira gives the mixed triple. Bowen and Sabok prove a two-variable result over the rationals, and Alweiss proves the finite rational version. OpenAI Theorem 1.1 proves the full positive integer result and adds separation bounds that can be dropped. Revision 3 records OpenAI as written-proof and Yao Xu as prior-solution. [OpenAI preprint, Theorem 1.1](https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Monochromatic-finite-sums-and-products-in-the-positive-integers-September-23-2026/paper.pdf#page=2)",
+      "source_statement": "Erdős Problems 172, main statement, asks for arbitrarily large finite sets whose sums and products of distinct elements have the same color. Alweiss, version 6, page 2, Conjecture 1.1, makes the nonempty index subsets explicit. [Erdős Problem 172](https://www.erdosproblems.com/172#content) [Alweiss v6](https://arxiv.org/pdf/2307.08901v6#page=2)"
+    },
+    "dependencies": "The frozen target imports Mathlib and states a closed proposition using finite sets, sums and products. Its type agrees with the Formal Conjectures statement at commit 9bc65daced6ad17f08f3fada894af359ce75c38b and with Yao Xu's later adapter Erdos172.erdos_172_rhs at commit 3064cac5f9133a968482886ab1c7a1d69c16207f. The upstream documentation reports Lean kernel, Comparator and nanoda checks of the main theorem at release v1.0.0. The adapter at the later pin was checked here by reading its statement and derivation. A kernel run for that adapter and a Lean4Human receipt for the frozen target remain unconfirmed in this review. [Formal Conjectures statement](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/172.lean#L34-L44) [Yao Xu’s adapter](https://github.com/cadamcat/hindman-sums-products-lean4/blob/3064cac5f9133a968482886ab1c7a1d69c16207f/audit/Erdos172.lean#L18-L33) [External verification record](https://github.com/cadamcat/hindman-sums-products-lean4/blob/3064cac5f9133a968482886ab1c7a1d69c16207f/docs/verification.md#independent-check-of-v100)",
+    "domains": "Relabel the positive integer palette by Fin n. To use the positive integer theorem for a coloring of all naturals, restrict the coloring to positive naturals and keep the positive witnesses. In the reverse direction, extend a positive integer coloring by assigning zero a fresh color and request a set of size at least the larger of m and two. If zero belonged to that set, its singleton would force the common color to be the fresh color. A different member would be positive and its singleton would force an original color. Thus all witnesses are positive, and trimming gives exactly m.",
+    "nonvacuity": "Actual colorings exist, for example parity with two colors. At size two the condition tests both members, their sum and their product against the same color. Coinciding values are allowed.",
+    "preparer": "site-publication-5d6dd97884c05e8c46d39125828e09cfc5d84984",
+    "reviewer": "site-review-w3gkkKeakDizg2iHqt2g2ngp78BgwcdEAkQ4AdX7fdc",
+    "source_sha256": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1",
+    "target_digest": "ba946f86d15c336f4cb9fb9ca38e92536ec803b642da1a3e0a2115a25417ea55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Neil Hindman"
+    ],
+    "locator": "Erdős Problems, Problem 172, main finite-set question. Alweiss, Monochromatic Sums and Products over the Rationals, arXiv version 6, p. 2, Conjecture 1.1.",
+    "path": "README.md",
+    "prior_credit": "Neil Hindman posed the conjecture. OpenAI gave an affirmative proof in Theorem 1.1 of its September 2026 preprint. Yao Xu formalized the finite-set result and derived the exact Erdős 172 statement in Lean.",
+    "revision": "5d6dd97884c05e8c46d39125828e09cfc5d84984",
+    "sha256": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1"
+  },
+  "source_digest": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1",
+  "sources": {
+    "README.md": {
+      "sha256": "aeb1aa9ad7ee552b5f49c681a26bcd6408ce49a136bf04b8901e9266918e51c1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (n : ℕ) (color : ℕ → Fin n) (m : ℕ),\n  ∃ (A : Finset ℕ), A.card ≥ m ∧ ∃ (c : Fin n),\n    ∀ (S : Finset A), S.Nonempty →\n      color (S.sum (fun x => (x : ℕ))) = c ∧\n      color (S.prod (fun x => (x : ℕ))) = c\n)\n",
+    "state": "preparing",
+    "target_digest": "ba946f86d15c336f4cb9fb9ca38e92536ec803b642da1a3e0a2115a25417ea55"
+  },
+  "target_id": "proposition"
+}
